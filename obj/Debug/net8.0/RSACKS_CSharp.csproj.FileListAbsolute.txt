@@ -1,0 +1,83 @@
+D:/ANM/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.exe
+D:/ANM/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.deps.json
+D:/ANM/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.runtimeconfig.json
+D:/ANM/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.dll
+D:/ANM/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.pdb
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.GeneratedMSBuildEditorConfig.editorconfig
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.AssemblyInfoInputs.cache
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.AssemblyInfo.cs
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.csproj.CoreCompileInputs.cache
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.MvcApplicationPartsAssemblyInfo.cache
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.RazorAssemblyInfo.cache
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.RazorAssemblyInfo.cs
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.json
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.development.json
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets/msbuild.RSACKS_CSharp.Microsoft.AspNetCore.StaticWebAssets.props
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets/msbuild.build.RSACKS_CSharp.props
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.RSACKS_CSharp.props
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.RSACKS_CSharp.props
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.pack.json
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/scopedcss/bundle/RSACKS_CSharp.styles.css
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.dll
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/refint/RSACKS_CSharp.dll
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.pdb
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.genruntimeconfig.cache
+D:/ANM/RSACKS_CSharp/obj/Debug/net8.0/ref/RSACKS_CSharp.dll
+/Users/huudat/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.staticwebassets.endpoints.json
+/Users/huudat/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp
+/Users/huudat/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.deps.json
+/Users/huudat/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.runtimeconfig.json
+/Users/huudat/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.dll
+/Users/huudat/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.pdb
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/rpswa.dswa.cache.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.AssemblyInfoInputs.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.AssemblyInfo.cs
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.csproj.CoreCompileInputs.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.MvcApplicationPartsAssemblyInfo.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.RazorAssemblyInfo.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.RazorAssemblyInfo.cs
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.sourcelink.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/rjimswa.dswa.cache.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/scopedcss/bundle/RSACKS_CSharp.styles.css
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.json.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.development.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/swae.build.ex.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.dll
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/refint/RSACKS_CSharp.dll
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.pdb
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.genruntimeconfig.cache
+/Users/huudat/RSACKS_CSharp/obj/Debug/net8.0/ref/RSACKS_CSharp.dll
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/rpswa.dswa.cache.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.GeneratedMSBuildEditorConfig.editorconfig
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.AssemblyInfoInputs.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.AssemblyInfo.cs
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.csproj.CoreCompileInputs.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.MvcApplicationPartsAssemblyInfo.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.RazorAssemblyInfo.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.RazorAssemblyInfo.cs
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.sourcelink.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.dll
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/refint/RSACKS_CSharp.dll
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.pdb
+/Users/huudat/An ninh mạng/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.staticwebassets.endpoints.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp
+/Users/huudat/An ninh mạng/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.deps.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.runtimeconfig.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.dll
+/Users/huudat/An ninh mạng/RSACKS_CSharp/bin/Debug/net8.0/RSACKS_CSharp.pdb
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/rjimswa.dswa.cache.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/rjsmrazor.dswa.cache.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/rjsmcshtml.dswa.cache.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/scopedcss/bundle/RSACKS_CSharp.styles.css
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.json.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.development.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/staticwebassets.build.endpoints.json
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/swae.build.ex.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/RSACKS_CSharp.genruntimeconfig.cache
+/Users/huudat/An ninh mạng/RSACKS_CSharp/obj/Debug/net8.0/ref/RSACKS_CSharp.dll

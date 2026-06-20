@@ -1,0 +1,1000 @@
+@{
+    Layout = null;
+
+    string? successMsg = ViewBag.SuccessMsg as string;
+    string? errorMsg = ViewBag.ErrorMsg as string;
+
+    string? pn = ViewBag.PublicKey_N as string;
+    string? pe = ViewBag.PublicKey_E as string;
+    string? pd = ViewBag.PrivateKey_D as string;
+    string? ki = ViewBag.KeyInfo as string;
+
+    string? sig = ViewBag.Signature as string;
+    string? sigM = ViewBag.SignedMessage as string;
+
+    string? vResult = ViewBag.VerifyResult as string;
+    bool? isValid = ViewBag.IsValid as bool?;
+
+    var history = ViewBag.History as List<string>;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chữ Ký Số RSA – HaUI</title>
+    <meta name="description" content="Hệ thống Chữ Ký Số RSA - Trường Đại học Công nghiệp Hà Nội (HaUI). C# ASP.NET Core MVC.">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f0f2f5;
+            --surface: #ffffff;
+            --surface-alt: #f7f8fa;
+            --border: #e2e5ea;
+            --border-strong: #cdd2d9;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff4ff;
+            --success: #16a34a;
+            --success-light: #f0fdf4;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
+            --warn: #ca8a04;
+            --warn-light: #fefce8;
+            --text: #1a1d23;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --mono: 'Source Code Pro', monospace;
+            --sans: 'Be Vietnam Pro', system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            min-height: 100vh;
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+           TOPBAR
+        ============================================================ */
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: sticky;
+            top: 0; z-index: 100;
+        }
+
+        .topbar-icon {
+            width: 36px; height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 800; font-size: 0.7rem;
+        }
+
+        .topbar h1 {
+            font-size: 1rem; font-weight: 700;
+        }
+
+        .topbar .sub {
+            font-size: 0.72rem; color: var(--text-muted);
+        }
+
+        .topbar-right {
+            margin-left: auto;
+            display: flex; gap: 0.5rem; align-items: center;
+        }
+
+        .chip {
+            font-size: 0.68rem; font-weight: 600;
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-family: var(--mono);
+        }
+
+        .chip-primary {
+            background: var(--primary-light);
+            border-color: #bfdbfe;
+            color: var(--primary);
+        }
+
+        /* ============================================================
+           WIZARD STEPPER (HORIZONTAL)
+        ============================================================ */
+        .stepper {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            padding: 0;
+        }
+
+        .stepper-item {
+            flex: 1; max-width: 280px;
+            display: flex; align-items: center; gap: 0.65rem;
+            padding: 0.85rem 1.2rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            color: var(--text-muted);
+            font-size: 0.82rem; font-weight: 600;
+            transition: all 0.2s ease;
+            user-select: none;
+            justify-content: center;
+        }
+
+        .stepper-item:hover {
+            color: var(--text-secondary);
+            background: var(--surface-alt);
+        }
+
+        .stepper-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .stepper-dot {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--surface-alt);
+            border: 2px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; font-weight: 800;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .stepper-item.active .stepper-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        /* ============================================================
+           PAGE BODY
+        ============================================================ */
+        .page-body {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ============================================================
+           ALERTS
+        ============================================================ */
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .alert-success { background: var(--success-light); border-left: 4px solid var(--success); color: var(--success); }
+        .alert-error   { background: var(--danger-light);  border-left: 4px solid var(--danger);  color: var(--danger); }
+
+        /* ============================================================
+           STEP PANEL — FULL-WIDTH CARD WITH LEFT ACCENT STRIPE
+        ============================================================ */
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        .panel-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+        }
+
+        .panel-title-bar {
+            display: flex; align-items: center; gap: 0.7rem;
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+
+        .panel-title-bar h3 {
+            font-size: 0.88rem; font-weight: 700;
+        }
+
+        .panel-title-bar .badge {
+            margin-left: auto;
+            font-family: var(--mono);
+            font-size: 0.68rem; font-weight: 600;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .panel-body {
+            padding: 1.25rem;
+        }
+
+        /* ============================================================
+           INFO STRIP — 3-COL HORIZONTAL PANELS
+        ============================================================ */
+        .info-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .info-box {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            border-top: 3px solid var(--primary);
+        }
+
+        .info-box.accent-green  { border-top-color: var(--success); }
+        .info-box.accent-orange { border-top-color: #f59e0b; }
+
+        .info-box-title {
+            font-size: 0.65rem; font-weight: 700;
+            color: var(--text-muted); letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box-value {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text);
+            word-break: break-all;
+            line-height: 1.5;
+        }
+
+        .info-box-empty {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* ============================================================
+           FORMS
+        ============================================================ */
+        .form-group { margin-bottom: 1rem; }
+
+        .form-group > label {
+            display: block;
+            font-size: 0.78rem; font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            padding: 0.65rem 0.8rem;
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        select { font-family: var(--sans); font-weight: 500; }
+        textarea { resize: vertical; min-height: 100px; }
+        input::placeholder, textarea::placeholder { color: #c5c9d0; }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+        }
+
+        .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .form-hint {
+            font-size: 0.72rem; color: var(--text-muted); margin-top: 0.3rem;
+        }
+
+        .inline-fieldset {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .inline-fieldset-title {
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 0.6px; margin-bottom: 0.75rem;
+        }
+
+        /* ============================================================
+           BUTTONS
+        ============================================================ */
+        .btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 1rem; }
+
+        .btn {
+            min-height: 40px;
+            padding: 0.58rem 1rem;
+            border-radius: 8px;
+            border: none; cursor: pointer;
+            font-family: var(--sans); font-weight: 700; font-size: 0.84rem;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary); color: #fff;
+        }
+
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-outline {
+            background: #fff; border: 1px solid var(--border); color: var(--text-secondary);
+        }
+
+        .btn-outline:hover { background: var(--surface-alt); border-color: var(--border-strong); }
+
+        .btn-danger-outline {
+            background: #fff; border: 1px solid #fca5a5; color: var(--danger);
+        }
+
+        .btn-danger-outline:hover { background: var(--danger-light); }
+
+        .btn-sm { min-height: 34px; padding: 0.35rem 0.7rem; font-size: 0.76rem; }
+
+        /* ============================================================
+           FILE UPLOAD
+        ============================================================ */
+        .file-zone {
+            display: flex; align-items: center; gap: 0.65rem;
+            padding: 0.55rem 0.8rem;
+            border: 1px dashed var(--border-strong);
+            border-radius: 8px; cursor: pointer;
+            font-size: 0.8rem; color: var(--text-secondary);
+            background: var(--surface-alt);
+            transition: all 0.15s;
+        }
+
+        .file-zone:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .file-zone span { color: var(--text-muted); }
+        input[type="file"] { display: none; }
+
+        /* ============================================================
+           RESULTS
+        ============================================================ */
+        .result-card {
+            margin-top: 1.25rem;
+            border: 1px solid #bbf7d0;
+            background: var(--success-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .result-card-header {
+            padding: 0.65rem 1rem;
+            background: rgba(22,163,74,0.08);
+            border-bottom: 1px solid #bbf7d0;
+            font-size: 0.72rem; font-weight: 700;
+            color: var(--success); text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result-card-body { padding: 1rem; }
+
+        .kv-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+
+        .kv-table td {
+            padding: 0.45rem 0.6rem;
+            border-bottom: 1px solid #e2e5ea;
+            vertical-align: top;
+        }
+
+        .kv-table tr:last-child td { border-bottom: none; }
+
+        .kv-table .kv-key {
+            font-weight: 700; color: var(--text-secondary);
+            white-space: nowrap; width: 80px;
+        }
+
+        .kv-table .kv-val {
+            font-family: var(--mono);
+            color: var(--text);
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            font-size: 0.72rem; padding: 0.32rem 0.6rem;
+            border-radius: 6px; border: 1px solid var(--border);
+            background: #fff; color: var(--text-secondary);
+            cursor: pointer; font-family: var(--sans); font-weight: 600;
+            transition: all 0.15s;
+        }
+
+        .copy-btn:hover { color: var(--primary); border-color: #93c5fd; background: var(--primary-light); }
+
+        /* ============================================================
+           VERIFY BANNER
+        ============================================================ */
+        .verify-banner {
+            margin-top: 1rem; padding: 0.85rem 1rem;
+            border-radius: 8px; text-align: center;
+            font-weight: 800; font-size: 0.92rem;
+        }
+
+        .verify-valid   { background: var(--success-light); border: 1px solid #86efac; color: var(--success); }
+        .verify-changed { background: var(--danger-light);  border: 1px solid #fca5a5; color: var(--danger); }
+        .verify-warn    { background: var(--warn-light);    border: 1px solid #fde68a; color: var(--warn); }
+
+        /* ============================================================
+           TABS
+        ============================================================ */
+        .tab-bar {
+            display: flex; gap: 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 1.2rem;
+        }
+
+        .tab-item {
+            padding: 0.55rem 1rem;
+            border: none; background: transparent;
+            color: var(--text-muted);
+            font-family: var(--sans); font-size: 0.82rem; font-weight: 700;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .tab-item:hover { color: var(--text-secondary); }
+
+        .tab-item.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        /* ============================================================
+           ALGO & HISTORY (BOTTOM SECTION)
+        ============================================================ */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .bottom-card {
+            background: #fff; border: 1px solid var(--border);
+            border-radius: 10px; overflow: hidden;
+        }
+
+        .bottom-card-header {
+            padding: 0.7rem 1rem;
+            background: var(--surface-alt);
+            border-bottom: 1px solid var(--border);
+            font-size: 0.7rem; font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+
+        .bottom-card-body { padding: 1rem; }
+
+        .algo-block {
+            font-family: var(--mono);
+            font-size: 0.72rem; color: var(--text-secondary);
+            line-height: 1.85;
+        }
+
+        .algo-tag {
+            display: inline-block;
+            font-family: var(--sans);
+            font-size: 0.62rem; font-weight: 700;
+            padding: 0.15rem 0.45rem; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            margin: 0.3rem 0 0.15rem;
+        }
+
+        .algo-tag-blue   { background: #eff4ff; color: var(--primary); }
+        .algo-tag-green  { background: #f0fdf4; color: var(--success); }
+        .algo-tag-orange { background: #fffbeb; color: #b45309; }
+        .algo-tag-purple { background: #faf5ff; color: #7c3aed; }
+
+        .history-list { list-style: none; max-height: 240px; overflow-y: auto; }
+
+        .history-list::-webkit-scrollbar { width: 3px; }
+        .history-list::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 2px; }
+
+        .history-list li {
+            font-family: var(--mono); font-size: 0.7rem;
+            color: var(--text-muted); padding: 0.4rem 0;
+            border-bottom: 1px solid var(--border);
+            line-height: 1.4;
+        }
+
+        .history-list li:last-child { border-bottom: none; }
+        .history-list .time { color: var(--primary); font-weight: 700; margin-right: 0.25rem; }
+
+        /* ============================================================
+           FOOTER
+        ============================================================ */
+        footer {
+            text-align: center; padding: 1.5rem 1rem;
+            color: var(--text-muted); font-size: 0.75rem;
+            border-top: 1px solid var(--border);
+            margin-top: 1.5rem; background: #fff;
+        }
+
+        footer strong { color: var(--primary); font-weight: 700; }
+
+        /* ============================================================
+           RESPONSIVE
+        ============================================================ */
+        @@media (max-width: 800px) {
+            .stepper { flex-wrap: wrap; }
+            .stepper-item { max-width: none; }
+            .info-strip { grid-template-columns: 1fr; }
+            .bottom-section { grid-template-columns: 1fr; }
+            .form-grid-2 { grid-template-columns: 1fr; }
+        }
+
+        @@media (max-width: 600px) {
+            .topbar-right { display: none; }
+            .page-body { padding: 1rem; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     TOPBAR
+============================================================ -->
+<div class="topbar">
+    <div class="topbar-icon">RSA</div>
+    <div>
+        <h1>Chữ Ký Số RSA</h1>
+        <div class="sub">HaUI – Trường Đại học Công nghiệp Hà Nội</div>
+    </div>
+    <div class="topbar-right">
+        <span class="chip chip-primary">C# / .NET</span>
+        <span class="chip">SHA-256</span>
+    </div>
+</div>
+
+<!-- ============================================================
+     WIZARD STEPPER
+============================================================ -->
+<div class="stepper">
+    <div class="stepper-item active" onclick="showStep(1)" id="step-tab-1">
+        <div class="stepper-dot">1</div>
+        Tạo Khóa
+    </div>
+    <div class="stepper-item" onclick="showStep(2)" id="step-tab-2">
+        <div class="stepper-dot">2</div>
+        Ký Tài Liệu
+    </div>
+    <div class="stepper-item" onclick="showStep(3)" id="step-tab-3">
+        <div class="stepper-dot">3</div>
+        Xác Minh
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE BODY
+============================================================ -->
+<div class="page-body">
+
+    @if (!string.IsNullOrEmpty(successMsg))
+    {
+        <div class="alert alert-success">✓ @successMsg</div>
+    }
+    @if (!string.IsNullOrEmpty(errorMsg))
+    {
+        <div class="alert alert-error">✕ @errorMsg</div>
+    }
+
+    <!-- ==================== KEY INFO STRIP ==================== -->
+    <div class="info-strip">
+        <div class="info-box">
+            <div class="info-box-title">n — Modulus</div>
+            @if (pn != null)
+            {
+                <div class="info-box-value">@(pn.Length > 40 ? pn[..40] + "…" : pn)</div>
+            }
+            else
+            {
+                <div class="info-box-empty">Chưa sinh khóa</div>
+            }
+        </div>
+        <div class="info-box accent-green">
+            <div class="info-box-title">e — Public Exponent</div>
+            @if (pe != null)
+            {
+                <div class="info-box-value">@pe</div>
+            }
+            else
+            {
+                <div class="info-box-empty">—</div>
+            }
+        </div>
+        <div class="info-box accent-orange">
+            <div class="info-box-title">d — Private Key 🔒</div>
+            @if (pd != null)
+            {
+                <div class="info-box-value">@(pd.Length > 40 ? pd[..40] + "…" : pd)</div>
+            }
+            else
+            {
+                <div class="info-box-empty">—</div>
+            }
+        </div>
+    </div>
+
+    <!-- ==================== STEP 1: TẠO KHÓA ==================== -->
+    <div class="step-panel active" id="step-1">
+        <div class="panel-card">
+            <div class="panel-title-bar">
+                <h3>Bước 1 — Tạo Khóa RSA</h3>
+                <span class="badge">n = p × q</span>
+            </div>
+            <div class="panel-body">
+
+                <div class="tab-bar">
+                    <button class="tab-item active" onclick="switchTab('tab-auto','tab-manual',this)">Tự động</button>
+                    <button class="tab-item"        onclick="switchTab('tab-manual','tab-auto',this)">Thủ công</button>
+                </div>
+
+                <div class="tab-pane active" id="tab-auto">
+                    <form method="post" asp-controller="RSA" asp-action="Index">
+                        <input type="hidden" name="action" value="generateAuto">
+                        <div class="form-group">
+                            <label>Độ dài bit</label>
+                            <select name="bits">
+                                <option value="128">128 bit — demo nhanh</option>
+                                <option value="256">256 bit</option>
+                                <option value="512" selected>512 bit — khuyến nghị demo</option>
+                                <option value="1024">1024 bit</option>
+                                <option value="2048">2048 bit — thực tế</option>
+                            </select>
+                            <div class="form-hint">Ứng dụng thực tế nên dùng ≥ 2048 bit</div>
+                        </div>
+                        <div class="btn-row">
+                            <button type="submit" class="btn btn-primary">Sinh khóa tự động</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tab-pane" id="tab-manual">
+                    <form method="post" asp-controller="RSA" asp-action="Index">
+                        <input type="hidden" name="action" value="generateManual">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label>Số nguyên tố p</label>
+                                <input type="text" name="inputP" placeholder="VD: 61" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Số nguyên tố q</label>
+                                <input type="text" name="inputQ" placeholder="VD: 53" required>
+                            </div>
+                        </div>
+                        <div class="form-hint">p và q phải là hai số nguyên tố phân biệt.</div>
+                        <div class="btn-row">
+                            <button type="submit" class="btn btn-primary">Sinh khóa thủ công</button>
+                        </div>
+                    </form>
+                </div>
+
+                @if (pn != null && ki != null)
+                {
+                    <div class="result-card">
+                        <div class="result-card-header">Kết quả sinh khóa</div>
+                        <div class="result-card-body">
+                            <table class="kv-table">
+                                @foreach (var line in ki.Split('\n'))
+                                {
+                                    int eq = line.IndexOf('=');
+                                    if (eq > 0)
+                                    {
+                                        <tr>
+                                            <td class="kv-key">@line[..eq].Trim()</td>
+                                            <td class="kv-val">@line[(eq + 1)..].Trim()</td>
+                                        </tr>
+                                    }
+                                }
+                            </table>
+                            <div style="margin-top:0.75rem; display:flex; gap:0.45rem; flex-wrap:wrap;">
+                                <button class="copy-btn" onclick="copyText('@pn','Đã sao chép n!')">Copy n</button>
+                                <button class="copy-btn" onclick="copyText('@pe','Đã sao chép e!')">Copy e</button>
+                                @if (pd != null)
+                                {
+                                    <button class="copy-btn" onclick="copyText('@pd','Đã sao chép d!')">Copy d</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 2: KÝ TÀI LIỆU ==================== -->
+    <div class="step-panel" id="step-2">
+        <div class="panel-card">
+            <div class="panel-title-bar">
+                <h3>Bước 2 — Ký Tài Liệu</h3>
+                <span class="badge">S = H(M)<sup>d</sup> mod n</span>
+            </div>
+            <div class="panel-body">
+                <form method="post" asp-controller="RSA" asp-action="Index" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="sign">
+
+                    <div class="form-group">
+                        <label>Nội dung văn bản</label>
+                        <textarea name="message" placeholder="Nhập văn bản cần ký..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="file-zone" for="messageFile">
+                            📎 Hoặc tải file .txt
+                            <span id="fileNameSign">Chưa chọn file</span>
+                        </label>
+                        <input type="file" id="messageFile" name="messageFile" accept=".txt"
+                               onchange="document.getElementById('fileNameSign').textContent=this.files[0]?.name||'Chưa chọn file'">
+                    </div>
+
+                    <div class="inline-fieldset">
+                        <div class="inline-fieldset-title">Khóa ký tùy chọn (để trống → dùng khóa phiên)</div>
+                        <div class="form-grid-2">
+                            <div class="form-group" style="margin-bottom:0">
+                                <label>n (Modulus)</label>
+                                <input type="text" name="extN" placeholder="Khóa phiên">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label>d (Khóa bí mật)</label>
+                                <input type="text" name="extD" placeholder="Khóa phiên">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Ký tài liệu</button>
+                        <button type="reset"  class="btn btn-outline">Reset</button>
+                    </div>
+                </form>
+
+                @if (sig != null)
+                {
+                    <div class="result-card">
+                        <div class="result-card-header">Chữ ký đã tạo</div>
+                        <div class="result-card-body">
+                            <table class="kv-table">
+                                <tr>
+                                    <td class="kv-key">Văn bản</td>
+                                    <td class="kv-val">@sigM</td>
+                                </tr>
+                                <tr>
+                                    <td class="kv-key">Chữ ký S</td>
+                                    <td class="kv-val">@sig</td>
+                                </tr>
+                            </table>
+                            <div style="margin-top:0.75rem; display:flex; gap:0.45rem; flex-wrap:wrap;">
+                                <button class="copy-btn" onclick="copyText('@sig','Đã sao chép chữ ký!')">Copy chữ ký</button>
+                                <button class="copy-btn" onclick="downloadText('@sig','signature.txt')">Lưu chữ ký (.txt)</button>
+                                <button class="copy-btn" onclick="downloadText('@Html.Raw(sigM?.Replace("'", "\\'").Replace("\n", "\\n").Replace("\r", ""))','message.txt')">Lưu văn bản (.txt)</button>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== STEP 3: XÁC MINH ==================== -->
+    <div class="step-panel" id="step-3">
+        <div class="panel-card">
+            <div class="panel-title-bar">
+                <h3>Bước 3 — Xác Minh Chữ Ký</h3>
+                <span class="badge">S<sup>e</sup> mod n == H(M)</span>
+            </div>
+            <div class="panel-body">
+                <form method="post" asp-controller="RSA" asp-action="Index" enctype="multipart/form-data">
+                    <input type="hidden" name="action" value="verify">
+
+                    <div class="form-group">
+                        <label>Văn bản gốc</label>
+                        <textarea name="verifyMessage" placeholder="Nhập văn bản gốc..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="file-zone" for="verifyMsgFile">
+                            📎 Tải file văn bản
+                            <span id="fileNameVerifyMsg">Chưa chọn</span>
+                        </label>
+                        <input type="file" id="verifyMsgFile" name="verifyMessageFile" accept=".txt"
+                               onchange="document.getElementById('fileNameVerifyMsg').textContent=this.files[0]?.name||'Chưa chọn'">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Chữ ký số (hex)</label>
+                        <textarea name="verifySignature" placeholder="Dán chữ ký hex vào đây..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="file-zone" for="verifySigFile">
+                            📎 Tải file chữ ký
+                            <span id="fileNameVerifySig">Chưa chọn</span>
+                        </label>
+                        <input type="file" id="verifySigFile" name="verifySignatureFile" accept=".txt"
+                               onchange="document.getElementById('fileNameVerifySig').textContent=this.files[0]?.name||'Chưa chọn'">
+                    </div>
+
+                    <div class="inline-fieldset">
+                        <div class="inline-fieldset-title">Khóa công khai tùy chọn (để trống → dùng khóa phiên)</div>
+                        <div class="form-grid-2">
+                            <div class="form-group" style="margin-bottom:0">
+                                <label>n (Modulus)</label>
+                                <input type="text" name="verifyN" placeholder="Khóa phiên">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label>e (Public Exponent)</label>
+                                <input type="text" name="verifyE" placeholder="Khóa phiên">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Xác minh chữ ký</button>
+                        <button type="reset"  class="btn btn-outline">Reset</button>
+                    </div>
+                </form>
+
+                @if (vResult != null)
+                {
+                    string bannerClass = "verify-changed";
+                    string icon = "✕";
+                    if (vResult == "Hợp lệ") { bannerClass = "verify-valid"; icon = "✓"; }
+                    else if (vResult == "Văn bản đã bị thay đổi") { bannerClass = "verify-warn"; icon = "⚠"; }
+
+                    <div class="verify-banner @bannerClass">
+                        @icon &nbsp;@vResult
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ACTIONS ==================== -->
+    <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:0.5rem;">
+        <form method="post" asp-controller="RSA" asp-action="Index">
+            <input type="hidden" name="action" value="clearHistory">
+            <button type="submit" class="btn btn-outline btn-sm">Xóa lịch sử</button>
+        </form>
+        <form method="post" asp-controller="RSA" asp-action="Index">
+            <input type="hidden" name="action" value="clearAll">
+            <button type="submit" class="btn btn-danger-outline btn-sm">Xóa toàn bộ dữ liệu</button>
+        </form>
+    </div>
+
+    <!-- ==================== BOTTOM: ALGO + HISTORY ==================== -->
+    <div class="bottom-section">
+        <div class="bottom-card">
+            <div class="bottom-card-header">Thuật toán RSA</div>
+            <div class="bottom-card-body">
+                <div class="algo-block">
+                    <span class="algo-tag algo-tag-blue">Tạo khóa</span><br>
+                    n = p × q<br>
+                    φ(n) = (p−1)(q−1)<br>
+                    gcd(e, φ(n)) = 1<br>
+                    d × e ≡ 1 (mod φ(n))<br><br>
+
+                    <span class="algo-tag algo-tag-green">Ký</span><br>
+                    S = H(M)<sup>d</sup> mod n<br><br>
+
+                    <span class="algo-tag algo-tag-orange">Xác minh</span><br>
+                    H' = S<sup>e</sup> mod n<br>
+                    Hợp lệ ⟺ H' = H(M)<br><br>
+
+                    <span class="algo-tag algo-tag-purple">Hàm băm</span><br>
+                    SHA-256
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-card">
+            <div class="bottom-card-header">Lịch sử hành động</div>
+            <div class="bottom-card-body">
+                @if (history != null && history.Count > 0)
+                {
+                    <ul class="history-list">
+                        @foreach (var h in history)
+                        {
+                            <li>@Html.Raw(System.Text.RegularExpressions.Regex.Replace(h, @"\[(\d{2}:\d{2}:\d{2})\]", "<span class='time'>[$1]</span>"))</li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p style="font-size:0.72rem; color:var(--text-muted); font-style:italic;">
+                        Chưa có hành động nào.
+                    </p>
+                }
+            </div>
+        </div>
+    </div>
+
+</div><!-- /page-body -->
+
+<footer>
+    <strong>Chữ Ký Số RSA</strong> · Trường Đại học Công nghiệp Hà Nội (HaUI) ·
+    RSA + SHA-256 · ASP.NET Core MVC / C#
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+    /* Wizard step navigation */
+    function showStep(n) {
+        document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.stepper-item').forEach(t => t.classList.remove('active'));
+        document.getElementById('step-' + n).classList.add('active');
+        document.getElementById('step-tab-' + n).classList.add('active');
+    }
+
+    /* Tab switching (auto/manual) */
+    function switchTab(showId, hideId, btn) {
+        document.getElementById(showId).classList.add('active');
+        document.getElementById(hideId).classList.remove('active');
+        btn.parentElement.querySelectorAll('.tab-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    /* Copy to clipboard with toast */
+    function copyText(text, msg) {
+        navigator.clipboard.writeText(text).then(() => {
+            const t = document.createElement('div');
+            t.textContent = msg;
+            t.style.cssText = 'position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:0.55rem 1.1rem;border-radius:8px;font-size:0.82rem;font-weight:600;z-index:9999;box-shadow:0 4px 16px rgba(37,99,235,0.3);';
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2000);
+        });
+    }
+
+    /* Download as file */
+    function downloadText(content, filename) {
+        const a = document.createElement('a');
+        a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
+        a.download = filename;
+        a.click();
+    }
+
+    /* Auto-show the step that has results */
+    document.addEventListener('DOMContentLoaded', () => {
+        @if (sig != null) { <text>showStep(2);</text> }
+        @if (vResult != null) { <text>showStep(3);</text> }
+    });
+</script>
+</body>
+</html>
